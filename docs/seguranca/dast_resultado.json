@@ -1,0 +1,90 @@
+{
+  "alvo": "https://studia-web.onrender.com",
+  "data_utc": "2026-12-08T21:33:47.469836+00:00",
+  "resultados": [
+    {
+      "categoria": "Transporte & Headers",
+      "teste": "Conexão HTTPS e HTTP 200 na página de login",
+      "esperado": "Status 200 via HTTPS",
+      "obtido": "Status 200 (https://studia-web.onrender.com/contas/login/)",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Security Headers",
+      "teste": "Cabeçalho X-Frame-Options",
+      "esperado": "Presente e configurado",
+      "obtido": "DENY",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Security Headers",
+      "teste": "Cabeçalho X-Content-Type-Options",
+      "esperado": "Presente e configurado",
+      "obtido": "nosniff",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Security Headers",
+      "teste": "Cabeçalho Referrer-Policy",
+      "esperado": "Presente e configurado",
+      "obtido": "same-origin",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Cookies",
+      "teste": "Emissão de csrftoken",
+      "esperado": "Cookie csrftoken presente",
+      "obtido": "Presente",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Proteção CSRF",
+      "teste": "POST sem CSRF token bloqueado",
+      "esperado": "HTTP 403 Forbidden",
+      "obtido": "HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Controle de Acesso API",
+      "teste": "GET /api/v1/atividades/ sem credenciais",
+      "esperado": "HTTP 403 Forbidden",
+      "obtido": "HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Autenticação & API",
+      "teste": "GET /api/v1/atividades/ com usuário avaliador",
+      "esperado": "HTTP 200 OK com lista JSON",
+      "obtido": "HTTP 200 (4 itens)",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Hardening Produção",
+      "teste": "DEBUG desativado em páginas de erro 404",
+      "esperado": "HTTP 404 sem traceback técnico",
+      "obtido": "HTTP 404 | DEBUG vazando: False",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Exposição de Arquivos",
+      "teste": "Bloqueio de acesso a /.env",
+      "esperado": "HTTP 404 (não exposto)",
+      "obtido": "HTTP 404",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Exposição de Arquivos",
+      "teste": "Bloqueio de acesso a /.git/config",
+      "esperado": "HTTP 404 (não exposto)",
+      "obtido": "HTTP 404",
+      "status": "PASS"
+    },
+    {
+      "categoria": "Exposição de Arquivos",
+      "teste": "Bloqueio de acesso a /db.sqlite3",
+      "esperado": "HTTP 404 (não exposto)",
+      "obtido": "HTTP 404",
+      "status": "PASS"
+    }
+  ]
+}
