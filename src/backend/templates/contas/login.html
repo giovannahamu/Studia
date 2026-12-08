@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Entrar — Studia{% endblock %}
+{% block content %}
+<div class="row justify-content-center py-4"><div class="col-md-5"><div class="card card-studia p-4">
+  <div class="text-center mb-4"><i class="bi bi-mortarboard-fill fs-1 text-primary"></i><h1 class="h4 fw-bold mt-2">Acessar o Studia</h1><p class="text-muted small mb-0">Organize suas disciplinas, entregas e metas de estudo.</p></div>
+  <form method="post" novalidate>{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger small">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="mb-3"><label class="form-label fw-semibold">Usuário</label>{{ form.username }}</div>
+    <div class="mb-3"><label class="form-label fw-semibold">Senha</label>{{ form.password }}</div>
+    <button type="submit" class="btn btn-studia w-100 py-2">Entrar</button>
+  </form>
+  <hr class="my-4" /><p class="text-center small text-muted mb-0">Ainda não tem conta? <a href="{% url 'contas:cadastro' %}" class="fw-semibold text-decoration-none">Cadastre-se gratuitamente</a></p>
+</div></div></div>
+{% endblock %}

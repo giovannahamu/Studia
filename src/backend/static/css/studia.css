@@ -1,0 +1,30 @@
+:root {
+  --studia-primary: #1E3A8A;
+  --studia-primary-dark: #172554;
+  --studia-accent: #F59E0B;
+  --studia-bg: #F8FAFC;
+  --studia-surface: #FFFFFF;
+  --studia-text: #0F172A;
+  --studia-muted: #64748B;
+  --studia-border: #E2E8F0;
+}
+body { background-color: var(--studia-bg); color: var(--studia-text); font-family: 'Inter', system-ui, -apple-system, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.navbar-studia { background: linear-gradient(135deg, var(--studia-primary-dark), var(--studia-primary)); box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12); }
+.navbar-studia .navbar-brand { font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+.navbar-studia .brand-dot { color: var(--studia-accent); }
+.navbar-studia .nav-link { color: rgba(255, 255, 255, 0.85); font-weight: 500; border-radius: 0.5rem; padding: 0.45rem 0.85rem; }
+.navbar-studia .nav-link:hover, .navbar-studia .nav-link.active { color: #FFFFFF; background-color: rgba(255, 255, 255, 0.14); }
+.btn-studia { background-color: var(--studia-primary); border-color: var(--studia-primary); color: #FFFFFF; font-weight: 600; }
+.btn-studia:hover { background-color: var(--studia-primary-dark); border-color: var(--studia-primary-dark); color: #FFFFFF; }
+.btn-studia-accent { background-color: var(--studia-accent); border-color: var(--studia-accent); color: #0F172A; font-weight: 700; }
+.btn-studia-accent:hover { background-color: #D97706; border-color: #D97706; color: #0F172A; }
+.card-studia { background-color: var(--studia-surface); border: 1px solid var(--studia-border); border-radius: 0.85rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+.kpi-card { border-left: 4px solid var(--studia-primary); }
+.kpi-card.kpi-success { border-left-color: #16A34A; }
+.kpi-card.kpi-warning { border-left-color: var(--studia-accent); }
+.kpi-card.kpi-danger { border-left-color: #DC2626; }
+.disciplina-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+.badge-feriado { background-color: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; font-weight: 600; }
+.hero-studia { background: linear-gradient(135deg, var(--studia-primary-dark) 0%, var(--studia-primary) 100%); color: #FFFFFF; border-radius: 1rem; }
+@media print { .no-print, .navbar-studia, footer { display: none !important; } body { background: #FFFFFF; } }

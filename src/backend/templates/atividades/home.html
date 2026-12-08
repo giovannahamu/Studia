@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Studia — Organize sua Rotina Acadêmica{% endblock %}
+{% block content %}
+<div class="hero-studia p-4 p-md-5 mb-5 shadow-sm"><div class="row align-items-center"><div class="col-lg-8">
+  <span class="badge bg-warning text-dark fw-bold mb-3 px-3 py-2"><i class="bi bi-calendar-check me-1"></i>Planejamento Inteligente com Feriados Nacionais</span>
+  <h1 class="display-5 fw-bold mb-3">Centralize suas disciplinas, provas e entregas em um só lugar.</h1>
+  <p class="lead text-white-50 mb-4">O Studia ajuda estudantes a acompanhar prazos, priorizar tarefas, exportar relatórios de desempenho e identificar automaticamente quando uma entrega cai em feriado nacional via BrasilAPI.</p>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'contas:cadastro' %}" class="btn btn-studia-accent btn-lg px-4">Começar Agora <i class="bi bi-arrow-right ms-1"></i></a>
+    <a href="{% url 'contas:login' %}" class="btn btn-outline-light btn-lg px-4">Já tenho conta</a>
+  </div>
+</div></div></div>
+<div class="row g-4">
+  <div class="col-md-4"><div class="card card-studia p-4 h-100"><div class="text-primary fs-2 mb-2"><i class="bi bi-journal-bookmark-fill"></i></div><h2 class="h5 fw-bold">Gestão por Disciplina</h2><p class="text-muted small mb-0">Cadastre cada matéria com código, professor e cor de identificação para visualizar rapidamente sua carga acadêmica.</p></div></div>
+  <div class="col-md-4"><div class="card card-studia p-4 h-100"><div class="text-warning fs-2 mb-2"><i class="bi bi-exclamation-diamond-fill"></i></div><h2 class="h5 fw-bold">Alerta Automático de Feriados</h2><p class="text-muted small mb-0">Integração em tempo real com a BrasilAPI para avisar quando uma data de entrega coincide com feriados nacionais.</p></div></div>
+  <div class="col-md-4"><div class="card card-studia p-4 h-100"><div class="text-success fs-2 mb-2"><i class="bi bi-file-earmark-spreadsheet-fill"></i></div><h2 class="h5 fw-bold">Relatórios e API REST</h2><p class="text-muted small mb-0">Acompanhe sua taxa de conclusão, exporte relatórios completos em CSV e acesse seus dados via API JSON documentada.</p></div></div>
+</div>
+{% endblock %}

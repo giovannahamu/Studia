@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Studia{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+  <div><h1 class="h3 fw-bold mb-1">Olá, {{ user.first_name|default:user.username }}!</h1><p class="text-muted small mb-0">Resumo da sua rotina acadêmica &bull; Meta semanal: <strong>{{ perfil.meta_semanal_horas }}h</strong></p></div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'atividades:disciplina_criar' %}" class="btn btn-outline-primary"><i class="bi bi-plus-circle me-1"></i>Nova Disciplina</a>
+    <a href="{% url 'atividades:atividade_criar' %}" class="btn btn-studia"><i class="bi bi-plus-lg me-1"></i>Nova Atividade</a>
+  </div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card card-studia kpi-card p-3 h-100"><span class="text-muted small fw-semibold">Atividades Pendentes</span><div class="fs-2 fw-bold mt-1">{{ pendentes }}</div><span class="text-muted small">{{ horas_planejadas }}h estimadas</span></div></div>
+  <div class="col-6 col-lg-3"><div class="card card-studia kpi-card kpi-success p-3 h-100"><span class="text-muted small fw-semibold">Taxa de Conclusão</span><div class="fs-2 fw-bold text-success mt-1">{{ taxa_conclusao }}%</div><span class="text-muted small">{{ concluidas }} de {{ total_atividades }} concluídas</span></div></div>
+  <div class="col-6 col-lg-3"><div class="card card-studia kpi-card kpi-danger p-3 h-100"><span class="text-muted small fw-semibold">Em Atraso</span><div class="fs-2 fw-bold text-danger mt-1">{{ atrasadas }}</div><span class="text-muted small">Prazo anterior a {{ hoje|date:"d/m" }}</span></div></div>
+  <div class="col-6 col-lg-3"><div class="card card-studia kpi-card kpi-warning p-3 h-100"><span class="text-muted small fw-semibold">Disciplinas Ativas</span><div class="fs-2 fw-bold mt-1">{{ total_disciplinas }}</div><a href="{% url 'atividades:disciplina_lista' %}" class="small text-decoration-none">Gerenciar matérias &rarr;</a></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-7"><div class="card card-studia p-4 h-100">
+    <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 fw-bold mb-0"><i class="bi bi-calendar-event text-primary me-2"></i>Próximos 7 Dias</h2><a href="{% url 'atividades:atividade_lista' %}" class="small text-decoration-none">Ver todas</a></div>
+    {% if proximas_entregas %}<div class="list-group list-group-flush">
+      {% for item in proximas_entregas %}<div class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
+        <div><div class="fw-semibold"><span class="disciplina-dot" style="background-color: {{ item.disciplina.cor_hex }};"></span>{{ item.titulo }}</div>
+        <div class="small text-muted">{{ item.disciplina.nome }} &bull; Entrega: <strong>{{ item.data_entrega|date:"d/m/Y" }}</strong>
+        {% if item.eh_feriado %}<span class="badge badge-feriado ms-1"><i class="bi bi-calendar-x me-1"></i>Feriado: {{ item.nome_feriado }}</span>{% endif %}</div></div>
+        <form method="post" action="{% url 'atividades:atividade_concluir' item.pk %}">{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-check-lg"></i> Concluir</button></form>
+      </div>{% endfor %}
+    </div>{% else %}<p class="text-muted small my-4 text-center">Nenhuma entrega pendente para os próximos 7 dias.</p>{% endif %}
+  </div></div>
+  <div class="col-lg-5"><div class="card card-studia p-4 h-100">
+    <h2 class="h5 fw-bold mb-3"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Atenção: Atrasadas</h2>
+    {% if entregas_atrasadas %}<div class="list-group list-group-flush">
+      {% for item in entregas_atrasadas %}<div class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+        <div><div class="fw-semibold text-danger">{{ item.titulo }}</div><div class="small text-muted">{{ item.disciplina.nome }} &bull; Venceu em {{ item.data_entrega|date:"d/m/Y" }}</div></div>
+        <a href="{% url 'atividades:atividade_editar' item.pk %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+      </div>{% endfor %}
+    </div>{% else %}<div class="text-center py-4"><i class="bi bi-check-circle text-success fs-1"></i><p class="text-muted small mt-2 mb-0">Parabéns! Você não possui atividades em atraso.</p></div>{% endif %}
+  </div></div>
+</div>
+{% endblock %}

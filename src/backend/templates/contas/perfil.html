@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Meu Perfil — Studia{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7"><div class="card card-studia p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div><h1 class="h4 fw-bold mb-1">Perfil do Estudante</h1><p class="text-muted small mb-0">Usuário: <strong>{{ user.username }}</strong></p></div>
+    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">Meta: {{ perfil.meta_semanal_horas }}h/semana</span>
+  </div>
+  <form method="post">{% csrf_token %}
+    {% for field in form %}
+      <div class="mb-3"><label class="form-label fw-semibold">{{ field.label }}</label>{{ field }}
+        {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="d-flex justify-content-end gap-2 mt-4"><a href="{% url 'atividades:dashboard' %}" class="btn btn-outline-secondary">Voltar</a><button type="submit" class="btn btn-studia">Salvar Alterações</button></div>
+  </form>
+</div></div></div>
+{% endblock %}

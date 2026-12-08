@@ -1,3 +1,4 @@
+import secrets
 """
 Configurações do studia.
 
@@ -39,7 +40,7 @@ DEBUG = env_bool("DEBUG", False)
 SECRET_KEY = os.environ.get("SECRET_KEY")
 if not SECRET_KEY:
     if DEBUG:
-        SECRET_KEY = "chave-insegura-somente-para-desenvolvimento"
+        SECRET_KEY = secrets.token_urlsafe(50)
     else:
         # Em produção, recusa iniciar sem chave em vez de usar uma fraca.
         raise ImproperlyConfigured("Defina a variável de ambiente SECRET_KEY.")
@@ -58,6 +59,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "drf_spectacular",
     "atividades",
     "contas",
     # Seus apps (ex.: "tarefas") entram aqui depois de criados com `startapp`.
@@ -136,17 +138,6 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-
-# --- Django REST Framework --------------------------------------------------
-
-# Seguro por padrão: todo endpoint exige login, a menos que a view diga o contrário.
-# (Paginação, filtros, autenticação e limites serão definidos junto com o
-# contrato da API.)
-REST_FRAMEWORK = {
-    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
-}
-
-
 # --- Endurecimento para produção (só vale quando DEBUG está desligado) ------
 
 if not DEBUG:
@@ -176,3 +167,6 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }
+LOGIN_URL = "contas:login"
+LOGIN_REDIRECT_URL = "atividades:dashboard"
+LOGOUT_REDIRECT_URL = "contas:login"

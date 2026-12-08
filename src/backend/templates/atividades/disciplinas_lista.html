@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Disciplinas — Studia{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div><h1 class="h3 fw-bold mb-1">Minhas Disciplinas</h1><p class="text-muted small mb-0">Gerencie as matérias do seu semestre.</p></div>
+  <a href="{% url 'atividades:disciplina_criar' %}" class="btn btn-studia"><i class="bi bi-plus-lg me-1"></i>Nova Disciplina</a>
+</div>
+{% if disciplinas %}<div class="row g-3">{% for disc in disciplinas %}<div class="col-md-6 col-lg-4">
+  <div class="card card-studia p-4 h-100 d-flex flex-column justify-content-between" style="border-top: 5px solid {{ disc.cor_hex }};">
+    <div><div class="d-flex justify-content-between align-items-start mb-2"><h2 class="h5 fw-bold mb-0">{{ disc.nome }}</h2>{% if disc.codigo %}<span class="badge bg-light text-dark border">{{ disc.codigo }}</span>{% endif %}</div>
+    <p class="text-muted small mb-3"><i class="bi bi-person me-1"></i>{{ disc.professor|default:"Professor(a) não informado" }}</p></div>
+    <div><div class="d-flex justify-content-between small text-muted mb-3"><span>Total: <strong>{{ disc.total_atividades }}</strong></span><span>Pendentes: <strong>{{ disc.pendentes_count }}</strong></span></div>
+    <div class="d-flex gap-2"><a href="{% url 'atividades:disciplina_editar' disc.pk %}" class="btn btn-sm btn-outline-primary flex-fill">Editar</a><a href="{% url 'atividades:disciplina_excluir' disc.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a></div></div>
+  </div>
+</div>{% endfor %}</div>
+{% else %}<div class="card card-studia p-5 text-center"><i class="bi bi-journal-plus fs-1 text-muted"></i><h2 class="h5 fw-bold mt-3">Nenhuma disciplina cadastrada</h2><p class="text-muted small">Comece cadastrando sua primeira disciplina para organizar suas entregas.</p><div><a href="{% url 'atividades:disciplina_criar' %}" class="btn btn-studia">Cadastrar Primeira Disciplina</a></div></div>{% endif %}
+{% endblock %}

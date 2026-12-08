@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo_pagina }} — Studia{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8 col-lg-7"><div class="card card-studia p-4">
+  <div class="mb-3"><h1 class="h4 fw-bold mb-1">{{ titulo_pagina }}</h1><p class="text-muted small mb-0">Ao salvar, o Studia verifica automaticamente na BrasilAPI se a data de entrega cai em um feriado nacional.</p></div>
+  <form method="post">{% csrf_token %}<div class="row g-3">
+    <div class="col-md-6"><label class="form-label fw-semibold">{{ form.disciplina.label }}</label>{{ form.disciplina }}</div>
+    <div class="col-md-6"><label class="form-label fw-semibold">{{ form.tipo.label }}</label>{{ form.tipo }}</div>
+    <div class="col-12"><label class="form-label fw-semibold">{{ form.titulo.label }}</label>{{ form.titulo }}</div>
+    <div class="col-md-4"><label class="form-label fw-semibold">{{ form.data_entrega.label }}</label>{{ form.data_entrega }}</div>
+    <div class="col-md-4"><label class="form-label fw-semibold">{{ form.prioridade.label }}</label>{{ form.prioridade }}</div>
+    <div class="col-md-4"><label class="form-label fw-semibold">{{ form.status.label }}</label>{{ form.status }}</div>
+    <div class="col-md-4"><label class="form-label fw-semibold">{{ form.horas_estimadas.label }}</label>{{ form.horas_estimadas }}</div>
+    <div class="col-12"><label class="form-label fw-semibold">{{ form.descricao.label }}</label>{{ form.descricao }}</div>
+  </div><div class="d-flex justify-content-end gap-2 mt-4"><a href="{% url 'atividades:atividade_lista' %}" class="btn btn-outline-secondary">Cancelar</a><button type="submit" class="btn btn-studia">Salvar Atividade</button></div></form>
+</div></div></div>
+{% endblock %}
