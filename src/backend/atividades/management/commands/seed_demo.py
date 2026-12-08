@@ -40,22 +40,16 @@ class Command(BaseCommand):
             usuario=user,
             nome="Desenvolvimento Web com Python",
             codigo="CIC0205",
-            professor="Prof. Felippe Pires",
-            cor="#2563eb",
         )
         d_bd = Disciplina.objects.create(
             usuario=user,
             nome="Banco de Dados",
             codigo="CIC0097",
-            professor="Profa. Marina Costa",
-            cor="#059669",
         )
         d_seg = Disciplina.objects.create(
             usuario=user,
             nome="Segurança Computacional",
             codigo="CIC0201",
-            professor="Prof. Rafael Mendes",
-            cor="#d97706",
         )
 
         hoje = date.today()
