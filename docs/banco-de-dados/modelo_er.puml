@@ -1,0 +1,74 @@
+@startuml
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+
+title Modelo Relacional / Diagrama ER — Studia
+
+entity "auth_user (Usuario)" as user {
+  * **id** : BIGINT <<PK>>
+  --
+  * username : VARCHAR(150) <<UK>>
+  * email : VARCHAR(254)
+  * password : VARCHAR(128)
+  * first_name : VARCHAR(150)
+  * last_name : VARCHAR(150)
+  * is_active : BOOLEAN
+  * date_joined : DATETIME
+}
+
+entity "contas_perfilestudante" as perfil {
+  * **id** : BIGINT <<PK>>
+  --
+  * usuario_id : BIGINT <<FK, UK>>
+    curso : VARCHAR(120)
+    instituicao : VARCHAR(120)
+  * meta_horas_semanais : DECIMAL(5,2)
+  * criado_em : DATETIME
+}
+
+entity "atividades_disciplina" as disciplina {
+  * **id** : BIGINT <<PK>>
+  --
+  * usuario_id : BIGINT <<FK>>
+  * nome : VARCHAR(100)
+    codigo : VARCHAR(20)
+    semestre : VARCHAR(20)
+  * cor_hex : VARCHAR(7)
+  * criada_em : DATETIME
+}
+
+entity "atividades_atividade" as atividade {
+  * **id** : BIGINT <<PK>>
+  --
+  * usuario_id : BIGINT <<FK>>
+  * disciplina_id : BIGINT <<FK>>
+  * titulo : VARCHAR(150)
+    descricao : TEXT
+  * tipo : VARCHAR(20)
+  * status : VARCHAR(20)
+  * prioridade : VARCHAR(10)
+  * data_entrega : DATE
+  * horas_estimadas : DECIMAL(5,2)
+  * horas_realizadas : DECIMAL(5,2)
+  * eh_feriado : BOOLEAN
+    nome_feriado : VARCHAR(120)
+  * criada_em : DATETIME
+  * atualizada_em : DATETIME
+}
+
+entity "atividades_feriadocache" as feriado {
+  * **id** : BIGINT <<PK>>
+  --
+  * data : DATE <<UK>>
+  * nome : VARCHAR(120)
+  * tipo : VARCHAR(50)
+  * ano : INTEGER
+  * consultado_em : DATETIME
+}
+
+user ||--|| perfil : "1:1 possui"
+user ||--o{ disciplina : "1:N cadastra"
+user ||--o{ atividade : "1:N gerencia"
+disciplina ||--o{ atividade : "1:N agrupa"
+@enduml
