@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "atividades",
+    "contas",
     # Seus apps (ex.: "tarefas") entram aqui depois de criados com `startapp`.
 ]
 
