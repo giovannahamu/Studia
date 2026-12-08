@@ -1,0 +1,22 @@
+﻿services:
+  - type: web
+    name: studia-web
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python src/backend/manage.py collectstatic --noinput && python src/backend/manage.py migrate --noinput && python src/backend/manage.py seed_demo
+    startCommand: gunicorn --chdir src/backend config.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
+      - key: DEMO_USER
+        value: avaliador
+      - key: DEMO_PASSWORD
+        value: StudiaAvaliacao2026!
