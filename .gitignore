@@ -1,0 +1,19 @@
+# Segredos e ambiente local
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Banco local e estáticos gerados
+db.sqlite3
+src/backend/staticfiles/
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+# Pasta criada por extensão do VS Code, fora do projeto
+.github/modernize/
