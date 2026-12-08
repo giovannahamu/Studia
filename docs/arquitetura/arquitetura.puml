@@ -1,0 +1,40 @@
+@startuml
+skinparam componentStyle uml2
+skinparam shadowing false
+
+title Diagrama de Componentes e Implantacao — Studia
+
+node "Cliente (Navegador / App)" {
+  [Interface Web Responsiva\n(HTML5 / CSS3 / JS)] as WebUI
+  [Cliente API REST\n(Swagger / cURL / Script)] as APIClient
+}
+
+node "Servidor de Aplicacao (HTTPS - PaaS)" {
+  package "Backend Django (Python 3)" {
+    [Config & Seguranca\n(settings, WhiteNoise, CSRF)] as Core
+    [App Contas\n(Autenticacao & Perfil)] as AppContas
+    [App Atividades\n(CRUD, Busca & Relatorios)] as AppAtividades
+    [API REST Propria\n(Django REST Framework)] as DRF
+    [Servico Integracao Externa\n(requests + cache + fallback)] as ExtService
+  }
+  database "Banco de Dados Relacional\n(SQLite Dev / PostgreSQL Prod)" as DB
+}
+
+cloud "Internet" {
+  [BrasilAPI\n(/api/feriados/v1/{ano})] as BrasilAPI
+}
+
+WebUI --> Core : HTTPS (Templates / Forms)
+APIClient --> Core : HTTPS (JSON / REST)
+
+Core --> AppContas
+Core --> AppAtividades
+Core --> DRF
+
+AppContas --> DB : Django ORM
+AppAtividades --> DB : Django ORM
+DRF --> AppAtividades : Serializers
+AppAtividades --> ExtService : Verifica data de entrega
+ExtService --> DB : Consulta/Salva FeriadoCache
+ExtService ..> BrasilAPI : HTTP GET (Timeout + Try/Except)
+@enduml
