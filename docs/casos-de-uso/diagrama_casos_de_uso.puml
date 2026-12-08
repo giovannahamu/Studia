@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Diagrama de Casos de Uso — Studia
+
+actor "Estudante" as Estudante
+actor "Cliente API" as ClienteAPI
+actor "API Externa de Feriados\n(BrasilAPI)" as APIFeriados <<Sistema Externo>>
+
+rectangle "Sistema Studia" {
+  usecase "UC01 - Gerenciar Conta\n(Cadastro e Login)" as UC01
+  usecase "UC02 - Gerenciar Disciplinas\n(CRUD)" as UC02
+  usecase "UC03 - Gerenciar Atividades\n(CRUD)" as UC03
+  usecase "UC04 - Verificar Feriado\nna Data da Atividade" as UC04
+  usecase "UC05 - Buscar e Filtrar\nAtividades" as UC05
+  usecase "UC06 - Gerar Relatório\nde Desempenho" as UC06
+  usecase "UC07 - Consultar Dados\nvia API REST" as UC07
+}
+
+Estudante --> UC01
+Estudante --> UC02
+Estudante --> UC03
+Estudante --> UC05
+Estudante --> UC06
+
+UC03 ..> UC04 : <<include>>
+UC04 --> APIFeriados
+
+ClienteAPI --> UC07
+@enduml
