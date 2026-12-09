@@ -6,7 +6,6 @@ Aplicacao web full-stack desenvolvida em **Python / Django** para organizacao de
 
 * **Aplicacao Web:** https://studia-web.onrender.com/
 * **Documentacao da API (Swagger UI):** https://studia-web.onrender.com/api/v1/docs/
-* **Documentacao da API (Redoc):** https://studia-web.onrender.com/api/v1/redoc/
 * **Situacao Atual:** Fase 2 concluida, publicada em HTTPS e auditada (SAST + DAST).
 
 ### Conta de Demonstracao para Avaliacao
