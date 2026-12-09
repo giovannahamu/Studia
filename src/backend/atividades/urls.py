@@ -22,5 +22,6 @@ urlpatterns = [
 
     # Relatório e CSV
     path("relatorio/", views.relatorio_view, name="relatorio"),
+    path("relatorio/pdf/", views.relatorio_pdf_view, name="relatorio_pdf"),
     path("relatorio/exportar-csv/", views.relatorio_csv_view, name="relatorio_csv"),
 ]

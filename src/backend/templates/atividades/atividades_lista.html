@@ -11,7 +11,12 @@
   <div class="col-md-2"><label class="form-label small fw-semibold">Status</label><select name="status" class="form-select form-select-sm"><option value="">Todos</option>{% for val, label in status_choices %}<option value="{{ val }}" {% if status_filtro == val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
   <div class="col-md-2"><label class="form-label small fw-semibold">Prioridade</label><select name="prioridade" class="form-select form-select-sm"><option value="">Todas</option>{% for val, label in prioridade_choices %}<option value="{{ val }}" {% if prioridade_filtro == val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
   <div class="col-md-1 d-flex gap-1"><button type="submit" class="btn btn-sm btn-studia w-100"><i class="bi bi-search"></i></button><a href="{% url 'atividades:atividade_lista' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-x-lg"></i></a></div>
-</div></form>
+</div>
+        <div class="col-md-2">
+          <input type="date" name="data" value="{{ data_filtro }}" class="form-control" title="Filtrar por data de entrega">
+        </div>
+        
+      </form>
 {% if atividades %}<div class="card card-studia overflow-hidden"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
   <thead class="table-light"><tr><th>Atividade</th><th>Disciplina</th><th>Entrega</th><th>Prioridade</th><th>Status</th><th class="text-end">Ações</th></tr></thead>
   <tbody>{% for item in atividades %}<tr class="{% if item.status == 'CONCLUIDA' %}table-light text-muted{% endif %}">

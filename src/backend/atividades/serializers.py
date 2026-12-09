@@ -1,3 +1,5 @@
+import re
+from decimal import Decimal
 from rest_framework import serializers
 from .models import Atividade, Disciplina
 from .services import verificar_feriado_nacional
@@ -25,8 +27,14 @@ class DisciplinaSerializer(serializers.ModelSerializer):
         if self.instance:
             qs = qs.exclude(pk=self.instance.pk)
         if qs.exists():
-            raise serializers.ValidationError("Você já cadastrou uma disciplina com este nome.")
+            raise serializers.ValidationError("Voce ja cadastrou uma disciplina com este nome.")
         return value.strip()
+
+    def validate_cor_hex(self, value):
+        cor = (value or "").strip()
+        if not re.match(r"^#[0-9A-Fa-f]{6}$", cor):
+            raise serializers.ValidationError("Informe uma cor hexadecimal valida no formato #RRGGBB.")
+        return cor.upper()
 
 
 class AtividadeSerializer(serializers.ModelSerializer):
@@ -66,8 +74,13 @@ class AtividadeSerializer(serializers.ModelSerializer):
     def validate_disciplina(self, disciplina):
         usuario = self.context["request"].user
         if disciplina.usuario != usuario:
-            raise serializers.ValidationError("Disciplina inválida para o usuário autenticado.")
+            raise serializers.ValidationError("Disciplina invalida para o usuario autenticado.")
         return disciplina
+
+    def validate_horas_estimadas(self, value):
+        if value is None or value <= Decimal("0"):
+            raise serializers.ValidationError("As horas estimadas devem ser maiores que zero.")
+        return value
 
     def _aplicar_feriado(self, validated_data):
         data_entrega = validated_data.get(

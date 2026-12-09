@@ -1,3 +1,5 @@
+import re
+from decimal import Decimal
 from django import forms
 from .models import Atividade, Disciplina
 
@@ -32,8 +34,14 @@ class DisciplinaForm(forms.ModelForm):
             if self.instance and self.instance.pk:
                 qs = qs.exclude(pk=self.instance.pk)
             if qs.exists():
-                raise forms.ValidationError("Você já possui uma disciplina com este nome.")
+                raise forms.ValidationError("Voce ja possui uma disciplina com este nome.")
         return nome
+
+    def clean_cor_hex(self):
+        cor = (self.cleaned_data.get("cor_hex") or "").strip()
+        if not re.match(r"^#[0-9A-Fa-f]{6}$", cor):
+            raise forms.ValidationError("Informe uma cor hexadecimal valida no formato #RRGGBB.")
+        return cor.upper()
 
 
 class AtividadeForm(forms.ModelForm):
@@ -62,13 +70,13 @@ class AtividadeForm(forms.ModelForm):
                 attrs={"type": "date", "class": "form-control"},
             ),
             "horas_estimadas": forms.NumberInput(
-                attrs={"class": "form-control", "step": "0.5", "min": "0.5", "max": "100"}
+                attrs={"class": "form-control", "step": "0.5", "min": "0.1", "max": "100"}
             ),
             "descricao": forms.Textarea(
                 attrs={
                     "class": "form-control",
                     "rows": 3,
-                    "placeholder": "Requisitos, links ou observações da entrega...",
+                    "placeholder": "Requisitos, links ou observacoes da entrega...",
                 }
             ),
         }
@@ -78,3 +86,9 @@ class AtividadeForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         if usuario:
             self.fields["disciplina"].queryset = Disciplina.objects.filter(usuario=usuario)
+
+    def clean_horas_estimadas(self):
+        horas = self.cleaned_data.get("horas_estimadas")
+        if horas is None or horas <= Decimal("0"):
+            raise forms.ValidationError("As horas estimadas devem ser maiores que zero.")
+        return horas
