@@ -30,6 +30,7 @@ Aplicacao web full-stack desenvolvida em **Python / Django** para organizacao de
 ## Integrantes do Grupo
 
 - Giovanna Hamu (@giovannahamu)
+- Heleno Júnior (@HelenoJr05)
 
 ## Tecnologias Empregadas
 
