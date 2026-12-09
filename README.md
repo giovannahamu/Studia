@@ -37,7 +37,7 @@ Aplicacao web full-stack desenvolvida em **Python / Django** para organizacao de
 * **Backend:** Python 3.13, Django 6.1, Django REST Framework, drf-spectacular, Gunicorn, WhiteNoise
 * **Frontend:** HTML5, CSS3 customizado, Bootstrap 5.3, Bootstrap Icons
 * **Banco de Dados:** SQLite
-* **Integracao Externa:** BrasilAPI (https://brasilapi.com.br/api/feriados/v1/{ano})
+* **Integracao Externa:** BrasilAPI (https://brasilapi.com.br/)
 * **Testes e Seguranca:** unittest / APIClient, Bandit 1.9.4 (SAST), Auditoria Dinamica HTTPS (DAST)
 
 ## Documentacao e Evidencias
