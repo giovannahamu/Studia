@@ -31,6 +31,7 @@ Aplicacao web full-stack desenvolvida em **Python / Django** para organizacao de
 
 - Giovanna Hamu (@giovannahamu)
 - Heleno Júnior (@HelenoJr05)
+- Gabriel Takeuchi (bielstak07)
 
 ## Tecnologias Empregadas
 
