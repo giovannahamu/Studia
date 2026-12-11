@@ -2,7 +2,7 @@
 
 **Versão da API:** `v1`  
 **URL-Base (Local):** `http://127.0.0.1:8000/api/v1/`  
-**URL-Base (Produção):** `https://<dominio-studia>/api/v1/`  
+**URL-Base (Produção):** `https://studia-web.onrender.com/api/v1/`  
 **Formato de Dados:** `application/json` (UTF-8)  
 **Autenticação:** Sessão Django (`SessionAuthentication`) ou Basic/Token Auth (`IsAuthenticated` obrigatório por padrão).  
 
