@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36192834/README.md)
 # Studia — Gestão Acadêmica e Organização de Estudos
 
 Aplicação web full-stack desenvolvida em **Python / Django** para organização de disciplinas, prazos acadêmicos e relatórios de estudo, com interface responsiva em **Bootstrap 5**, API REST documentada com **OpenAPI / Swagger** e integração resiliente com a **BrasilAPI** para detecção automática de feriados nacionais.
