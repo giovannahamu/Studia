@@ -1,30 +1,35 @@
-# Studia — Gestao Academica e Organizacao de Estudos
+[README.md](https://github.com/user-attachments/files/36192834/README.md)
+# Studia — Gestão Acadêmica e Organização de Estudos
 
-Aplicacao web full-stack desenvolvida em **Python / Django** para organizacao de disciplinas, prazos academicos e relatorios de estudo, com interface responsiva em **Bootstrap 5**, API REST documentada com **OpenAPI / Swagger** e integracao resiliente com a **BrasilAPI** para deteccao automatica de feriados nacionais.
+Aplicação web full-stack desenvolvida em **Python / Django** para organização de disciplinas, prazos acadêmicos e relatórios de estudo, com interface responsiva em **Bootstrap 5**, API REST documentada com **OpenAPI / Swagger** e integração resiliente com a **BrasilAPI** para detecção automática de feriados nacionais.
 
-## Links da Aplicacao Publicada (Producao HTTPS)
+**Instituição:** CEUB · **Disciplina:** Desenvolvimento Web · **Professor:** Felippe Pires Ferreira
 
-* **Aplicacao Web:** https://studia-web.onrender.com/
-* **Documentacao da API (Swagger UI):** https://studia-web.onrender.com/api/v1/docs/
-* **Situacao Atual:** Fase 2 concluida, publicada em HTTPS e auditada (SAST + DAST).
+## Links da Aplicação Publicada (Produção HTTPS)
 
-### Conta de Demonstracao para Avaliacao
+* **Aplicação Web:** https://studia-web.onrender.com/
+* **Documentação da API (Swagger UI):** https://studia-web.onrender.com/api/v1/docs/
+* **Situação Atual:** Fase 1 (documentação e arquitetura) e Fase 2 (implementação, publicação e segurança) concluídas; aplicação publicada em HTTPS e auditada (SAST + DAST).
 
-* **Usuario:** avaliador
-* **Senha:** Definida via variável de ambiente DEMO\_PASSWORD
+> A aplicação roda em plano gratuito de hospedagem: a primeira requisição após um período sem uso pode demorar alguns segundos.
 
-## Problema Atendido e Publico-Alvo
+### Conta de Demonstração para Avaliação
 
-* **Problema:** Estudantes universitarios dispersam datas de entregas, provas e trabalhos entre anotacoes avulsas, dificultando a priorizacao e a identificacao de conflitos com feriados nacionais.
-* **Publico-Alvo:** Estudantes de graduacao e pos-graduacao que precisam centralizar disciplinas, acompanhar prazos por prioridade/status e exportar relatorios academicos.
+* **Usuário:** avaliador
+* **Senha:** definida via variável de ambiente `DEMO_PASSWORD` (informada ao professor na entrega)
+
+## Problema Atendido e Público-Alvo
+
+* **Problema:** estudantes universitários dispersam datas de entregas, provas e trabalhos entre anotações avulsas, dificultando a priorização e a identificação de conflitos com feriados nacionais.
+* **Público-alvo:** estudantes de graduação e pós-graduação que precisam centralizar disciplinas, acompanhar prazos por prioridade/status e exportar relatórios acadêmicos.
 
 ## Funcionalidades Principais
 
-* **Autenticacao e Perfil Academico (contas):** Cadastro, login/logout, criacao automatica de perfil via signals e edicao de curso, instituicao e semestre.
-* **Gestao de Disciplinas e Atividades (atividades):** CRUD completo com busca e filtros por status, prioridade e disciplina, alem de conclusao rapida.
-* **Consumo de API Externa (BrasilAPI + FeriadoCache):** Alerta automatico quando a data de entrega cai em feriado nacional, com cache local em banco e fallback resiliente.
-* **Exportacao de Relatorios:** Download de planilha CSV (UTF-8) com as atividades filtradas do estudante.
-* **API REST Propria (/api/v1/):** Endpoints RESTful autenticados com respostas JSON e documentacao interativa OpenAPI/Swagger.
+* **Autenticação e Perfil Acadêmico (`contas`):** cadastro, login/logout, criação automática de perfil via signals e edição de curso, instituição e semestre.
+* **Gestão de Disciplinas e Atividades (`atividades`):** CRUD completo com busca e filtros por status, prioridade e disciplina, além de conclusão rápida.
+* **Consumo de API Externa (BrasilAPI + FeriadoCache):** alerta automático quando a data de entrega cai em feriado nacional, com cache local em banco e fallback resiliente.
+* **Relatórios:** relatório consolidado com exportação em CSV (UTF-8) e em PDF das atividades filtradas do estudante.
+* **API REST Própria (`/api/v1/`):** endpoints RESTful autenticados com respostas JSON e documentação interativa OpenAPI/Swagger.
 
 ## Integrantes do Grupo
 
@@ -36,39 +41,70 @@ Aplicacao web full-stack desenvolvida em **Python / Django** para organizacao de
 
 * **Backend:** Python 3.13, Django 6.1, Django REST Framework, drf-spectacular, Gunicorn, WhiteNoise
 * **Frontend:** HTML5, CSS3 customizado, Bootstrap 5.3, Bootstrap Icons
-* **Banco de Dados:** SQLite
-* **Integracao Externa:** BrasilAPI (https://brasilapi.com.br/)
-* **Testes e Seguranca:** unittest / APIClient, Bandit 1.9.4 (SAST), Auditoria Dinamica HTTPS (DAST)
+* **Banco de Dados:** SQLite (desenvolvimento local) e PostgreSQL (produção)
+* **Integração Externa:** BrasilAPI (https://brasilapi.com.br/)
+* **Testes e Segurança:** unittest / APIClient, Bandit (SAST), auditoria dinâmica HTTPS (DAST)
+* **Hospedagem:** Render (HTTPS)
 
-## Documentacao e Evidencias
+## Documentação e Evidências
 
-* [Diagrama de Arquitetura](docs/arquitetura/arquitetura.png)
-* [Modelo Entidade-Relacionamento (ER)](docs/banco-de-dados/modelo_er.png)
-* [Relatorio de Seguranca SAST e DAST](docs/seguranca/relatorio-seguranca.md)
+**Fase 1 — Documentação e arquitetura**
 
-## Variaveis de Ambiente Necessarias
+* [Documento de Visão](docs/visao/visao.md)
+* [Casos de uso (especificação)](docs/casos-de-uso/casos_de_uso.md) · [Diagrama UML](docs/casos-de-uso/diagrama_casos_de_uso.png) · [Fonte editável](docs/casos-de-uso/diagrama_casos_de_uso.puml)
+* [Arquitetura (texto)](docs/arquitetura/arquitetura.md) · [Diagrama](docs/arquitetura/arquitetura.png) · [Fonte editável](docs/arquitetura/arquitetura.puml)
+* [Modelo de dados e dicionário](docs/banco-de-dados/dicionario_dados.md) · [Diagrama ER](docs/banco-de-dados/modelo_er.png) · [Fonte editável](docs/banco-de-dados/modelo_er.puml)
+* [Contrato da API REST](docs/api/contrato_api.md)
+* [Plano de integração com a API externa (BrasilAPI)](docs/api/integracao_externa.md)
+* [Identidade visual e protótipos](docs/prototipos/identidade_e_prototipos.md)
+* [Planejamento](docs/planejamento/planejamento.md)
 
-|Variavel|Obrigatoria|Descricao|Exemplo|
-|-|:-:|-|-|
-|SECRET\_KEY|Sim (prod)|Chave criptografica do Django (gerada via secrets em DEBUG=True)|gerada-via-secrets|
-|DEBUG|Nao|Ativa (True) ou desativa (False) modo de depuracao|False|
-|ALLOWED\_HOSTS|Sim (prod)|Dominios autorizados separados por virgula|.onrender.com|
-|CSRF\_TRUSTED\_ORIGINS|Sim (prod)|Origens HTTPS confiaveis para protecao CSRF|https://\*.onrender.com|
-|DEMO\_USER|Nao|Usuario criado pelo comando seed\_demo|avaliador|
-|DEMO\_PASSWORD|Nao|Senha do usuario de demonstracao no seed\_demo|definida no painel|
+**Fase 2 — Segurança**
 
-## Como Executar Localmente
+* [Relatório de Segurança SAST e DAST](docs/seguranca/relatorio-seguranca.md)
 
-1. python -m venv .venv
-2. ..venv\\Scripts\\Activate.ps1
-3. pip install -r requirements.txt
-4. cd src/backend
-5. python manage.py migrate
-6. python manage.py seed\_demo
-7. python manage.py runserver
+## Variáveis de Ambiente Necessárias
+
+| Variável | Obrigatória | Descrição | Exemplo |
+|---|:-:|---|---|
+| `SECRET_KEY` | Sim (prod) | Chave criptográfica do Django (gerada automaticamente em DEBUG=True) | `gerada-via-secrets` |
+| `DEBUG` | Não | Ativa (`True`) ou desativa (`False`) o modo de depuração | `False` |
+| `ALLOWED_HOSTS` | Sim (prod) | Domínios autorizados, separados por vírgula | `.onrender.com` |
+| `CSRF_TRUSTED_ORIGINS` | Sim (prod) | Origens HTTPS confiáveis para proteção CSRF | `https://*.onrender.com` |
+| `DATABASE_URL` | Sim (prod) | Conexão com o banco (vazio = SQLite local) | `postgresql://...` |
+| `DEMO_USER` | Não | Usuário criado pelo comando `seed_demo` | `avaliador` |
+| `DEMO_PASSWORD` | Não | Senha do usuário de demonstração no `seed_demo` | definida no painel |
+
+Nenhum valor secreto é versionado; use o modelo `.env.example`.
+
+## Como Executar Localmente (Windows / PowerShell)
+
+1. `python -m venv .venv`
+2. `.\.venv\Scripts\Activate.ps1`
+3. `pip install -r requirements.txt`
+4. `copy .env.example .env`
+5. `cd src/backend`
+6. `python manage.py migrate`
+7. `python manage.py seed_demo`
+8. `python manage.py runserver`
+
+Acesso local: http://127.0.0.1:8000/
 
 ## Testes e Auditoria SAST
 
-* python manage.py test -v 2
-* python -m bandit -r . -x ./.venv,./**/migrations,./**/tests.py
+* Testes: `python manage.py test -v 2` (dentro de `src/backend`)
+* SAST: `python -m bandit -r . -x ./.venv,./**/migrations,./**/tests.py`
+* Relatórios e evidências em [`docs/seguranca/`](docs/seguranca/)
 
+## Uso de Inteligência Artificial
+
+Este repositório segue a política de uso de IA da disciplina (semáforo pedagógico).
+
+* **Houve uso de IA neste projeto?** Sim.
+* **Ferramenta utilizada:** Claude (Anthropic).
+* **Finalidade:** montagem da base do projeto Django (configuração por variáveis de ambiente, dependências e script de análise estática), organização do repositório, explicação de conceitos e apoio à organização da documentação.
+* **O que NÃO foi delegado à IA:** [O GRUPO DEVE PREENCHER, por exemplo: definição do problema, decisões de modelagem, revisão e validação dos documentos, testes finais]
+
+## Licença
+
+Uso exclusivamente acadêmico.
