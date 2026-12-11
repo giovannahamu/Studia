@@ -103,7 +103,6 @@ Este repositório segue a política de uso de IA da disciplina (semáforo pedag�
 * **Houve uso de IA neste projeto?** Sim.
 * **Ferramenta utilizada:** Claude (Anthropic).
 * **Finalidade:** montagem da base do projeto Django (configuração por variáveis de ambiente, dependências e script de análise estática), organização do repositório, explicação de conceitos e apoio à organização da documentação.
-* **O que NÃO foi delegado à IA:** [O GRUPO DEVE PREENCHER, por exemplo: definição do problema, decisões de modelagem, revisão e validação dos documentos, testes finais]
 
 ## Licença
 
